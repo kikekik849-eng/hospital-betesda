@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica Hospital Betesda | Excelencia Médica en Oaxaca</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --color-primario: #ffdb2c; /* Amarillo */
+            --color-secundario: #2c8c57; /* Verde Betesda */
+            --texto-oscuro: #212529;
+            --urgencias: #dc3545;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--texto-oscuro);
+            scroll-behavior: smooth;
+        }
+
+        /* Navegación con Logo */
+        .navbar { 
+            background-color: var(--color-secundario); 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2); 
+            padding: 0.5rem 1rem;
+        }
+        .nav-link { color: white !important; font-weight: 500; }
+        .navbar-brand img { height: 70px; width: auto; transition: 0.3s; }
+
+        .hero-section {
+            background: linear-gradient(rgba(44, 140, 87, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://scontent.fmex36-1.fna.fbcdn.net/v/t1.6435-9/89199240_3872500272775141_9222695064109580288_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=7b2446&_nc_ohc=9ErJ9LmaJscQ7kNvwEsGGba&_nc_oc=Adr9ZFae7_PR2JaOxdG6SSlJo7s1eFXIEPAbJXa8vd3pg03raStU54Rv2OBFeVZmMJk&_nc_zt=23&_nc_ht=scontent.fmex36-1.fna&_nc_gid=nvRixYq0DYD-3DB7R9On1g&_nc_ss=7a389&oh=00_Af1GM41keBpbzF0Uv2IFGwtI_GAXPf0OT6eG1dzeYfPxNQ&oe=6A00A440'); 
+            height: 75vh;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border-bottom: 8px solid var(--color-primario);
+        }
+
+        .hero-content { background: rgba(0, 0, 0, 0.3); padding: 3rem; border-radius: 15px; backdrop-filter: blur(5px); }
+
+        .btn-principal { background-color: var(--color-primario); color: var(--texto-oscuro); font-weight: bold; border: none; transition: 0.3s; }
+        .btn-principal:hover { background-color: #e6c527; transform: scale(1.05); color: var(--texto-oscuro); }
+
+        .card-especialidad { transition: all 0.3s ease; border: none; border-top: 5px solid var(--color-primario); background-color: white; cursor: pointer; }
+        .card-especialidad:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); background-color: #fffdf0; }
+
+        .text-verde { color: var(--color-secundario); font-weight: bold; }
+        .modal-header { background-color: var(--color-secundario); color: white; }
+
+        /* Botones Flotantes */
+        .social-float-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 2000;
+        }
+
+        .btn-float {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 30px;
+            text-decoration: none;
+            box-shadow: 2px 5px 15px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+
+        .btn-float:hover { transform: scale(1.1) translateX(-5px); color: white; }
+        .btn-whatsapp { background-color: #25d366; }
+        .btn-facebook { background-color: #1877F2; }
+        .btn-instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+
+        .btn-urgencias { background-color: var(--urgencias); color: white !important; font-weight: bold; border-radius: 20px; padding: 8px 20px; }
+        footer { background-color: #1a1a1a; color: #ccc; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="logo_betesda.png" alt="Logo Clínica Hospital Betesda">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#especialidades">Especialidades</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                    <li class="nav-item"><a class="btn btn-urgencias ms-lg-3" href="tel:9512035190">URGENCIAS</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="inicio" class="hero-section">
+        <div class="container hero-content shadow">
+            <h1 class="display-3 fw-bold mb-3">Clínica Hospital Betesda</h1>
+            <p class="lead mb-4 fs-4">Cuidamos lo más valioso que tienes. Calidez humana y tecnología médica en Oaxaca.</p>
+            <a href="https://wa.me/529512035190" target="_blank" class="btn btn-principal btn-lg px-5 py-3 fs-5 shadow-sm">Agendar Cita por WhatsApp</a>
+        </div>
+    </section>
+
+    <section id="especialidades" class="py-5" style="background-color: #f8f9fa;">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold text-verde display-5">Nuestras Especialidades</h2>
+                <hr class="mx-auto" style="width: 100px; height: 5px; background: var(--color-primario); opacity: 1;">
+            </div>
+            
+            <div class="row g-3">
+                <div class="col-6 col-md-4 col-lg-3" data-bs-toggle="modal" data-bs-target="#modalInfo" data-titulo="Ginecología y Obstetricia" data-info="Atención integral para la mujer: control prenatal, partos, cesáreas y ginecología.">
+                    <div class="card h-100 card-especialidad shadow-sm"><div class="card-body text-center"><h6 class="text-verde mb-0">Ginecología y Obstetricia</h6></div></div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3" data-bs-toggle="modal" data-bs-target="#modalInfo" data-titulo="Cirugía General" data-info="Cirugías programadas y de urgencia: vesícula, hernias y apéndice.">
+                    <div class="card h-100 card-especialidad shadow-sm"><div class="card-body text-center"><h6 class="text-verde mb-0">Cirugía General</h6></div></div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3" data-bs-toggle="modal" data-bs-target="#modalInfo" data-titulo="Traumatología" data-info="Especialistas en tratamiento de fracturas y lesiones de articulaciones.">
+                    <div class="card h-100 card-especialidad shadow-sm"><div class="card-body text-center"><h6 class="text-verde mb-0">Traumatología</h6></div></div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3" data-bs-toggle="modal" data-bs-target="#modalInfo" data-titulo="Urología" data-info="Atención avanzada para padecimientos de vías urinarias y sistema masculino.">
+                    <div class="card h-100 card-especialidad shadow-sm"><div class="card-body text-center"><h6 class="text-verde mb-0">Urología</h6></div></div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3" data-bs-toggle="modal" data-bs-target="#modalInfo" data-titulo="Pediatría" data-info="Control del niño sano y atención de enfermedades infantiles con calidez.">
+                    <div class="card h-100 card-especialidad shadow-sm"><div class="card-body text-center"><h6 class="text-verde mb-0">Pediatría</h6></div></div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3" data-bs-toggle="modal" data-bs-target="#modalInfo" data-titulo="Nutrición" data-info="Planes alimenticios personalizados para mejorar tu salud.">
+                    <div class="card h-100 card-especialidad shadow-sm"><div class="card-body text-center"><h6 class="text-verde mb-0">Nutrición</h6></div></div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3" data-bs-toggle="modal" data-bs-target="#modalInfo" data-titulo="Oftalmología" data-info="Especialistas en visión: diagnóstico de cataratas, glaucoma y lentes.">
+                    <div class="card h-100 card-especialidad shadow-sm"><div class="card-body text-center"><h6 class="text-verde mb-0">Oftalmología</h6></div></div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3" data-bs-toggle="modal" data-bs-target="#modalInfo" data-titulo="Medicina General" data-info="Consulta médica primaria y chequeos preventivos para toda la familia.">
+                    <div class="card h-100 card-especialidad shadow-sm"><div class="card-body text-center"><h6 class="text-verde mb-0">Medicina General</h6></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal fade" id="modalInfo" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold" id="modalTitulo">Información</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body fs-5 p-4 text-center" id="modalCuerpo"></div>
+                <div class="modal-footer border-0 justify-content-center">
+                    <a href="#" target="_blank" class="btn btn-success px-5 py-2 fw-bold text-white">Pedir informes</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="contacto" class="container py-5">
+        <div class="row g-5">
+            <div class="col-md-5">
+                <h2 class="fw-bold mb-4 text-verde display-6">Contáctanos</h2>
+                <div class="d-flex mb-3 align-items-center">
+                    <i class="bi bi-geo-alt-fill text-verde fs-4 me-3"></i>
+                    <p class="mb-0">C. Pensamientos 201, Reforma, 68050 Oaxaca de Juárez, Oax.</p>
+                </div>
+                <div class="d-flex mb-4 align-items-center">
+                    <i class="bi bi-whatsapp text-verde fs-4 me-3"></i>
+                    <p class="mb-0">951 203 5190</p>
+                </div>
+                <a href="tel:9512035190" class="btn btn-outline-success btn-lg w-100 fw-bold">Llamar Ahora</a>
+            </div>
+            <div class="col-md-7">
+                <div class="rounded shadow border p-2 bg-white" style="height: 400px;">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3813.9213123842185!2d-96.7214589!3d17.0763955!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85c722384a6a57eb%3A0x7d6c59600e0b3c65!2sPensamientos%20201%2C%20Reforma%2C%2068050%20Oaxaca%20de%20Ju%C3%A1rez%2C%20Oax.!5e0!3m2!1ses-419!2smx!4v1712750000000!5m2!1ses-419!2smx" 
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-5 mt-5" style="background-color: #1a1a1a;">
+        <div class="container text-center">
+            <p class="mb-1 fw-bold text-white">"Con amor, tu salud puede cambiar"</p>
+		<p class="mb-1 fw-bold text-white">© 2026 Clínica Hospital Betesda</p>
+            <p class="mb-0 text-muted small">Oaxaca de Juárez, México</p>
+        </div>
+    </footer>
+
+    <div class="social-float-container">
+        <a href="https://www.facebook.com/cbetesda/?locale=es_LA" class="btn-float btn-facebook" target="_blank">
+            <i class="bi bi-facebook"></i>
+        </a>
+        <a href="https://www.instagram.com/clinicabetesdaoaxaca?igsh=MTQ5Z21uNmNleHlrcw==" class="btn-float btn-instagram" target="_blank">
+            <i class="bi bi-instagram"></i>
+        </a>
+        <a href="https://wa.me/529512035190" class="btn-float btn-whatsapp" target="_blank">
+            <i class="bi bi-whatsapp"></i>
+        </a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const modalInfo = document.getElementById('modalInfo');
+        modalInfo.addEventListener('show.bs.modal', event => {
+            const card = event.relatedTarget;
+            const titulo = card.getAttribute('data-titulo');
+            const info = card.getAttribute('data-info');
+            modalInfo.querySelector('#modalTitulo').textContent = titulo;
+            modalInfo.querySelector('#modalCuerpo').textContent = info;
+            const waBtn = modalInfo.querySelector('.modal-footer a');
+            waBtn.href = `https://wa.me/529512035190?text=Hola,%20quisiera%20pedir%20informes%20sobre%20${titulo}`;
+        });
+    </script>
+</body>
+</html>
